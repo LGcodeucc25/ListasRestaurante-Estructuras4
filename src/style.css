@@ -1,0 +1,205 @@
+:root {
+  --color-cliente: #4f8ef7;
+  --color-mozo: #f7a24f;
+  --color-cocina: #e0554f;
+  --color-caja: #4fbf7f;
+
+  --bg: #f5f6f8;
+  --card-bg: #ffffff;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --border: #d9dce1;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.legend-swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.current-panel {
+  text-align: center;
+  font-weight: 600;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.controls button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-cliente);
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.controls button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.controls button:active {
+  transform: translateY(0);
+}
+
+#btn-insert {
+  background: var(--color-mozo);
+}
+
+#btn-remove {
+  background: var(--color-cocina);
+}
+
+.steps-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.step-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  border-top: 6px solid transparent;
+  transition: opacity 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.step-card.role-Cliente {
+  border-top-color: var(--color-cliente);
+}
+
+.step-card.role-Mozo {
+  border-top-color: var(--color-mozo);
+}
+
+.step-card.role-Cocina {
+  border-top-color: var(--color-cocina);
+}
+
+.step-card.role-Caja {
+  border-top-color: var(--color-caja);
+}
+
+.legend-swatch.role-Cliente {
+  background: var(--color-cliente);
+}
+
+.legend-swatch.role-Mozo {
+  background: var(--color-mozo);
+}
+
+.legend-swatch.role-Cocina {
+  background: var(--color-cocina);
+}
+
+.legend-swatch.role-Caja {
+  background: var(--color-caja);
+}
+
+.step-card.status-pending {
+  opacity: 1;
+}
+
+.step-card.status-active {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px rgba(31, 36, 48, 0.12);
+}
+
+.step-card.status-done {
+  opacity: 0.55;
+}
+
+.step-check {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  color: var(--color-caja);
+  font-weight: bold;
+}
+
+.step-task {
+  margin: 0.4rem 0 0.25rem;
+  font-size: 1rem;
+}
+
+.step-role {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .controls button {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flujo de Orden - Restaurante</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>Flujo de una Orden en el Restaurante</h1>
+        <p class="subtitle">Lista enlazada simple: cada paso es un nodo unido al siguiente</p>
+      </header>
+
+      <section class="legend" id="legend"></section>
+
+      <section class="current-panel" id="current-panel"></section>
+
+      <section class="controls">
+        <button id="btn-advance">Avanzar orden</button>
+        <button id="btn-insert">Insertar paso</button>
+        <button id="btn-remove">Eliminar paso</button>
+      </section>
+
+      <section class="steps-list" id="steps-list"></section>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
